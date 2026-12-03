@@ -1,24 +1,28 @@
 import { memo } from "react"
-import { Download, Languages, ShieldCheck } from "lucide-react"
+import {
+  Accordion,
+  AccordionHeader,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from "@ui-sdk/react/accordion"
+import { ChevronDown, Download, Languages, ShieldCheck } from "lucide-react"
 
 const SUPPORTED_PLATFORMS = [
   {
     name: "X (Twitter)",
     summary:
       "Download HD/FHD videos, GIFs, and high-resolution images from x.com, twitter.com links, or raw Tweet IDs.",
-    examples: "x.com/user/status/…",
   },
   {
     name: "Instagram",
     summary:
       "Save public Instagram photos, carousel posts, Reels, and IGTV videos in original quality with no watermark.",
-    examples: "instagram.com/reel/… · /p/…",
   },
   {
     name: "Threads",
     summary:
       "Extract and download videos and photos from threads.net and threads.com post links in seconds.",
-    examples: "threads.com/@user/post/…",
   },
 ] as const
 
@@ -45,22 +49,26 @@ const KEY_FEATURES = [
 
 const FAQ_ITEMS = [
   {
+    value: "platforms",
     question: "Which social platforms are supported?",
     answer:
       "SNS Downloader supports public posts from X (formerly Twitter, including x.com, twitter.com, and raw Tweet IDs), Instagram (posts, Reels, and IGTV), and Threads (threads.net and threads.com).",
   },
   {
+    value: "quality",
     question:
       "Are videos and photos downloaded in original quality without watermarks?",
     answer:
       "Yes. SNS Downloader extracts direct media streams from the source post, lets you pick the highest available MP4 resolution, and saves original photos with no added watermarks.",
   },
   {
+    value: "account",
     question: "Do I need an account or browser extension?",
     answer:
       "No sign-up, extension, or app installation is required. Paste any supported post link and download directly in your browser. Search history stays locally on your device.",
   },
   {
+    value: "translation",
     question: "How does built-in post translation work?",
     answer:
       "After analyzing a post, click Show translation to translate the post text using Google Translate or your own Gemini API key with customizable prompts.",
@@ -84,16 +92,11 @@ export const LandingOverview = memo(function LandingOverview() {
           {SUPPORTED_PLATFORMS.map((platform) => (
             <article
               key={platform.name}
-              className="flex flex-col justify-between gap-2 rounded-xl border border-border bg-card p-4 text-card-foreground"
+              className="flex flex-col gap-1 rounded-xl border border-border bg-card p-4 text-card-foreground"
             >
-              <div className="flex flex-col gap-1">
-                <h3 className="text-base font-semibold">{platform.name}</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  {platform.summary}
-                </p>
-              </div>
-              <p className="font-mono text-xs text-muted-foreground/80">
-                {platform.examples}
+              <h3 className="text-base font-semibold">{platform.name}</h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {platform.summary}
               </p>
             </article>
           ))}
@@ -141,19 +144,29 @@ export const LandingOverview = memo(function LandingOverview() {
         >
           Frequently Asked Questions
         </h2>
-        <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <Accordion
+          aria-label="Frequently Asked Questions"
+          aria-labelledby="faq-heading"
+          defaultValue={["platforms"]}
+          className="flex w-full max-w-none flex-col divide-y divide-border rounded-xl border border-border bg-card text-card-foreground"
+        >
           {FAQ_ITEMS.map((item) => (
-            <div
-              key={item.question}
-              className="flex flex-col gap-1.5 rounded-xl border border-border bg-card p-4 text-card-foreground"
-            >
-              <dt className="text-sm font-semibold">{item.question}</dt>
-              <dd className="text-sm leading-relaxed text-muted-foreground">
+            <AccordionItem key={item.value} value={item.value}>
+              <AccordionHeader>
+                <AccordionTrigger className="group flex w-full items-center justify-between gap-4 px-4 py-3.5 text-left text-sm font-semibold transition-colors hover:bg-muted/40 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring">
+                  <span>{item.question}</span>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-data-open:rotate-180"
+                  />
+                </AccordionTrigger>
+              </AccordionHeader>
+              <AccordionPanel className="px-4 pb-4 text-sm leading-relaxed text-muted-foreground">
                 {item.answer}
-              </dd>
-            </div>
+              </AccordionPanel>
+            </AccordionItem>
           ))}
-        </dl>
+        </Accordion>
       </section>
     </div>
   )
