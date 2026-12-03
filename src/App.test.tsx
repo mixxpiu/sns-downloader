@@ -380,6 +380,39 @@ describe("ui-sdk migration & WebMCP", () => {
     )
   })
 
+  test("PhotoCard opens zoomed dialog when image is clicked and closes on Close", async () => {
+    const user = userEvent.setup()
+    const photoItem: MediaItem = {
+      id: "photo_zoom_0",
+      type: "photo",
+      url: "https://pbs.twimg.com/media/zoom-test.jpg",
+      thumbnailUrl: "https://pbs.twimg.com/media/zoom-test.jpg",
+    }
+
+    render(
+      <PhotoCard
+        item={photoItem}
+        index={0}
+        isDownloading={false}
+        onDownload={vi.fn()}
+      />
+    )
+
+    expect(screen.queryByRole("dialog")).toBeNull()
+
+    await user.click(
+      screen.getByRole("button", { name: "View Image 1 full size" })
+    )
+
+    const dialog = screen.getByRole("dialog", { name: "Image 1" })
+    expect(dialog).toBeTruthy()
+    const fullImg = screen.getByAltText<HTMLImageElement>("Image 1 full size")
+    expect(fullImg.getAttribute("src")).toBe(photoItem.url)
+
+    await user.click(screen.getByRole("button", { name: "Close" }))
+    expect(screen.queryByRole("dialog")).toBeNull()
+  })
+
   test("fetchSocialPost falls back to /api/extract when client X fetch fails", async () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const url = String(input)
