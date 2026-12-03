@@ -384,9 +384,9 @@ describe("ui-sdk migration & WebMCP", () => {
     const user = userEvent.setup()
     const photoItem: MediaItem = {
       id: "photo_zoom_0",
-      type: "photo",
+      type: "image",
       url: "https://pbs.twimg.com/media/zoom-test.jpg",
-      thumbnailUrl: "https://pbs.twimg.com/media/zoom-test.jpg",
+      thumb: "https://pbs.twimg.com/media/zoom-test.jpg",
     }
 
     render(
