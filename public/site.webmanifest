@@ -1,0 +1,22 @@
+{
+  "name": "SNS Downloader",
+  "short_name": "SNS Downloader",
+  "description": "Free, fast, ad-free downloader for X (Twitter), Instagram Reels, and Threads videos and photos.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    {
+      "src": "/logo-small.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "1033x1033",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

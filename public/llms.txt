@@ -1,13 +1,19 @@
-# X Downloader
+# SNS Downloader
 
-A free and fast tool to download high-quality videos and images from X (Twitter).
+> Free, fast, and ad-free web tool to download original-quality videos and images from X (Twitter), Instagram, and Threads with built-in AI translation.
+
+## Supported Platforms
+- **X (Twitter)**: `x.com`, `twitter.com` status links, and raw Tweet IDs
+- **Instagram**: Posts (`/p/`), Reels (`/reel/`, `/reels/`), and IGTV (`/tv/`)
+- **Threads**: `threads.net` and `threads.com` post links
 
 ## Features
-- Download original quality videos and images
-- Built-in AI translation for tweets
-- No watermark
-- Search history caching
+- Download original-quality MP4 videos (with resolution selector) and high-resolution images
+- Batch-download all videos or photos in a post with one click
+- No watermarks, no sign-up, and no ads
+- Built-in post translation powered by Google Translate or your own Gemini API key
+- Local browser search history for quick re-access
 
 ## Links
-- [Trang chủ](https://x.enmixx.com/)
-- [Mã nguồn GitHub](https://github.com/yngpiu/x-downloader)
+- [Homepage](https://sns.enmixx.com/)
+- [GitHub Repository](https://github.com/yngpiu/x-downloader)

@@ -2,7 +2,13 @@ import React from "react"
 import ReactDOM from "react-dom/client"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { App } from "./App"
+import { registerWebMCP } from "./agent"
 import "./index.css"
+
+const { unregister } = registerWebMCP()
+if (import.meta.hot) {
+  import.meta.hot.dispose(unregister)
+}
 
 const queryClient = new QueryClient({
   defaultOptions: {

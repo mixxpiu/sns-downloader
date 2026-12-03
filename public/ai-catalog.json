@@ -2,8 +2,8 @@
   "version": "1.0",
   "resources": [
     {
-      "name": "X Downloader",
-      "description": "Download high-quality videos and images from X (Twitter)",
+      "name": "SNS Downloader",
+      "description": "Free, ad-free web app to download original-quality videos and photos from X (Twitter), Instagram Reels, and Threads, with built-in Google Translate and Gemini AI translation.",
       "url": "/"
     }
   ]
