@@ -1,3 +1,4 @@
+import { parseSocialUrl } from "../../../shared/platforms.ts"
 import type { ParsedSocialTarget, SocialPost } from "../../../shared/types.ts"
 import {
   CHROME_HEADERS,
@@ -7,6 +8,21 @@ import {
 import { resolvePostVideoUrls } from "../metaCdn.ts"
 import { extractFromOpenGraphHtml } from "./metaOpenGraph.ts"
 import { extractFromSjsHtml } from "./metaSjs.ts"
+
+export function resolveTargetFromFinalUrl(
+  target: ParsedSocialTarget,
+  finalUrl?: string
+): ParsedSocialTarget {
+  if (!finalUrl) return target
+  const reparsed = parseSocialUrl(finalUrl)
+  if (reparsed && reparsed.platform === target.platform) {
+    return reparsed
+  }
+  return {
+    ...target,
+    canonicalUrl: finalUrl,
+  }
+}
 
 /**
  * Extracts post metadata and media URLs from Instagram or Threads.
@@ -22,10 +38,7 @@ export async function extractMetaPost(
       CHROME_HEADERS
     )
     if (primary.status >= 200 && primary.status < 400 && primary.html) {
-      const resolvedTarget: ParsedSocialTarget = {
-        ...target,
-        canonicalUrl: primary.finalUrl || target.canonicalUrl,
-      }
+      const resolvedTarget = resolveTargetFromFinalUrl(target, primary.finalUrl)
       const sjsPost = extractFromSjsHtml(primary.html, resolvedTarget)
       if (sjsPost) return resolvePostVideoUrls(sjsPost)
     }
@@ -39,10 +52,7 @@ export async function extractMetaPost(
     CRAWLER_HEADERS
   )
   if (fallback.status >= 200 && fallback.status < 400 && fallback.html) {
-    const resolvedTarget: ParsedSocialTarget = {
-      ...target,
-      canonicalUrl: fallback.finalUrl || target.canonicalUrl,
-    }
+    const resolvedTarget = resolveTargetFromFinalUrl(target, fallback.finalUrl)
     const ogPost = extractFromOpenGraphHtml(fallback.html, resolvedTarget)
     if (ogPost) return resolvePostVideoUrls(ogPost)
   }

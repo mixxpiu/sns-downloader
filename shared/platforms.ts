@@ -115,9 +115,10 @@ export function parseThreadsUrl(parsed: URL): ParsedSocialTarget | null {
     }
   }
 
+  const kind = segments[0]?.toLowerCase()
   if (
     segments.length >= 2 &&
-    segments[0]?.toLowerCase() === "t" &&
+    (kind === "t" || kind === "share") &&
     segments[1] &&
     SHORTCODE_REGEX.test(segments[1])
   ) {
@@ -125,7 +126,7 @@ export function parseThreadsUrl(parsed: URL): ParsedSocialTarget | null {
       platform: "threads",
       id: segments[1],
       cacheKey: `threads:${segments[1]}`,
-      canonicalUrl: `https://www.threads.com/t/${segments[1]}`,
+      canonicalUrl: `https://www.threads.com/${kind}/${segments[1]}`,
     }
   }
 

@@ -5,6 +5,7 @@ import { createAgent } from "@ui-sdk/react/agent"
 import { Button } from "@ui-sdk/react/button"
 import { OverlayHost } from "@ui-sdk/react/overlays"
 import { describe, expect, test, vi } from "vitest"
+import { resolveTargetFromFinalUrl } from "../api/_lib/extractors/meta.ts"
 import {
   getPlatformFilePrefix,
   getPlatformLabel,
@@ -341,6 +342,46 @@ describe("ui-sdk migration & WebMCP", () => {
       id: "DgdENDsGi1o",
       cacheKey: "threads:DgdENDsGi1o",
       canonicalUrl: "https://www.threads.com/t/DgdENDsGi1o",
+    })
+
+    expect(parseSocialUrl("https://www.threads.com/share/HxWvIPEOd")).toEqual({
+      platform: "threads",
+      id: "HxWvIPEOd",
+      cacheKey: "threads:HxWvIPEOd",
+      canonicalUrl: "https://www.threads.com/share/HxWvIPEOd",
+    })
+
+    expect(
+      parseSocialUrl("https://www.threads.net/share/HxWvIPEOd?xmt=1")
+    ).toEqual({
+      platform: "threads",
+      id: "HxWvIPEOd",
+      cacheKey: "threads:HxWvIPEOd",
+      canonicalUrl: "https://www.threads.com/share/HxWvIPEOd",
+    })
+
+    expect(
+      resolveTargetFromFinalUrl(
+        parseSocialUrl("https://www.threads.com/share/HxWvIPEOd")!,
+        "https://www.threads.com/@author/post/ActualCode123"
+      )
+    ).toEqual({
+      platform: "threads",
+      id: "ActualCode123",
+      cacheKey: "threads:ActualCode123",
+      canonicalUrl: "https://www.threads.com/@author/post/ActualCode123",
+    })
+
+    expect(
+      resolveTargetFromFinalUrl(
+        parseSocialUrl("https://www.threads.com/share/HxWvIPEOd")!,
+        "https://www.threads.com/login"
+      )
+    ).toEqual({
+      platform: "threads",
+      id: "HxWvIPEOd",
+      cacheKey: "threads:HxWvIPEOd",
+      canonicalUrl: "https://www.threads.com/login",
     })
 
     expect(parseSocialUrl("https://example.com/not-a-post")).toBeNull()
